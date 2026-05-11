@@ -1,6 +1,6 @@
 CREATE DATABASE book_room_db;
 USE book_room_db;
--- tao bang
+-- Tạo bảng
 CREATE TABLE Guests (
 	guest_id VARCHAR (5) PRIMARY KEY,
     full_name VARCHAR (100) NOT NULL,
@@ -37,7 +37,7 @@ CREATE TABLE ReservatiONs (
 		FOREIGN KEY (room_id)
         REFERENCES Rooms(room_id)
 );
--- dien thONg tin
+-- Nhập dữ liệu
 INSERT INTO Guests (guest_id, full_name, email, phone) 
 VALUES ('G01', 'Lê Văn Tám', 'tam.lv@gmail.com', '0901111111'),
 ('G02', 'Bùi Thị Lan', 'lan.bt@gmail.com', '0902222222'),
@@ -67,27 +67,28 @@ VALUES ('G01', 'R01', 'Booked', '2025-10-01'),
 ('G04', 'R05', 'Cancelled', '2025-10-04'),
 ('G05', 'R01', 'Booked', '2025-10-05')
 ;
--- cap nhat du lieu
+-- Cập nhật dữ liệu
 UPDATE rooms SET capacity = capacity +2, price_per_night = price_per_night *1.05 WHERE room_name = 'Phòng 401';
 
 UPDATE guests SET phone = '0999999999' WHERE guest_id = 'G03';
 
 delete FROM reservations WHERE status = 'Cancelled' AND check_in_date < '2025-10-03';
--- truy van co ban
+-- Truy vấn cơ bản
+-- Câu 6
 SELECT room_id, room_name, price_per_night FROM rooms WHERE (price_per_night between 800000 AND 2000000) AND capacity >2; 
-
+-- Câu 7 
 SELECT full_name, email FROM guests WHERE full_name LIKE 'Lê%';
-
-SELECT reservatiON_id, guest_id, check_in_date FROM reservatiONs ORDER BY check_in_date DESC;
-
+-- Câu 8
+SELECT reservation_id, guest_id, check_in_date FROM reservations ORDER BY check_in_date DESC;
+-- Câu 9
 SELECT * FROM rooms ORDER BY price_per_night DESC LIMIT 3;
-
+-- Câu 10
 SELECT room_name, capacity FROM rooms LIMIT 2 OFFSET 2;
 
--- Truy van nang cao
+-- Truy vấn nâng cao
 -- Câu 11
-SELECT re.reservatiON_id, g.full_name, ro.room_name, re.check_in_date
-FROM reservatiONs re
+SELECT re.reservation_id, g.full_name, ro.room_name, re.check_in_date
+FROM reservations re
 join rooms ro ON re.room_id = ro.room_id
 JOIN guests g ON g.guest_id = re.guest_id
 WHERE re.status = 'Booked';
@@ -112,8 +113,8 @@ FROM rooms r
 WHERE price_per_night < (SELECT AVG(r1.price_per_night) 
 FROM rooms r1);
 -- Câu 16
-SELECT g.full_name, g.phONe FROM guests g
-JOIN ReservatiONs re ON re.guest_id = g.guest_id
+SELECT g.full_name, g.phone FROM guests g
+JOIN Reservations re ON re.guest_id = g.guest_id
 JOIN rooms ro ON ro.room_id = re.room_id 
 WHERE ro.room_name = 'Phòng 101';
 
